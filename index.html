@@ -40,7 +40,7 @@
     .tagline { margin-top: 2rem; font-size: clamp(1.25rem, 3.5vw, 1.75rem); color: var(--soft); }
     a { color: inherit; text-decoration-color: var(--pop); text-decoration-thickness: 3px; text-underline-offset: 5px; overflow-wrap: anywhere; }
     a:focus-visible { outline: 3px solid var(--pop); outline-offset: 4px; border-radius: 4px; }
-    .game { display: block; width: 100%; height: 85vh; height: 85svh; min-height: 32rem; border: 0; color-scheme: light; /* same as the game, or browsers paint an opaque backdrop */ }
+    .game { display: block; width: 100%; height: 85vh; height: 85svh; min-height: 32rem; border: 0; }
     @media (max-width: 480px) { .game { width: calc(100% + 2rem); margin-inline: -1rem; } }
     @media (min-width: 900px) {
       body { display: grid; grid-template: "intro game" 1fr "contact game" auto / auto minmax(0, 1fr); }
@@ -62,6 +62,13 @@
     <p class="tagline">Keep it simple. Make it fun.</p>
   </main>
   <iframe class="game" src="/JsTetris/FirstJs.html" title="Tetris game" loading="lazy"></iframe>
+  <script>
+    // Send the keys to the game right away when it sits beside the text
+    document.querySelector(".game").addEventListener("load", (e) => {
+      if (matchMedia("(min-width: 900px)").matches && document.activeElement === document.body)
+        e.target.focus({ preventScroll: true });
+    });
+  </script>
   <footer>
     <p>Contact: <a href="mailto:simpleyetuseful.dev@gmail.com">simpleyetuseful.dev@gmail.com</a></p>
   </footer>
