@@ -47,6 +47,7 @@
       main { grid-area: intro; }
       h1 { font-size: min(10vw, 8rem); }
       footer { grid-area: contact; }
+      /* 0.56 follows the shape of the game board, 12 x 22 cells */
       .game { grid-area: game; justify-self: end; width: max(23rem, (100vh - 2 * var(--pad)) * 0.56); max-width: 100%; height: calc(100% + 2rem); margin: -1rem -1rem -1rem 0; }
     }
     @media (prefers-reduced-motion: reduce) { .first { transition: none; } }
@@ -61,7 +62,7 @@
     </h1>
     <p class="tagline">Keep it simple. Make it fun.</p>
   </main>
-  <iframe class="game" src="/JsTetris/FirstJs.html" title="Tetris game" loading="lazy"></iframe>
+  <iframe class="game" src="/Simplop/" title="Simplop game" loading="lazy"></iframe>
   <script>
     // Send the keys to the game right away when it sits beside the text
     document.querySelector(".game").addEventListener("load", (e) => {
